@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thiệp cưới Đức Minh &amp; Thanh Hằng</title>
+<meta name="claude:search" content="A mobile wedding invitation website in a hand-embroidery style on cream linen. A sage-green gatefold cover opens, curtains part to reveal the couple's names, then the invitation details, a countdown, a photo gallery, dress code, schedule, vows ceremony note, an RSVP form with guest wishes and a thank-you, that scrolls itself after opening. Similar to a digital wedding invitation or thiệp cưới online.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,500&family=EB+Garamond:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* Thiết kế gốc rộng 440px; --u là 1px của bản thiết kế, co giãn theo bề rộng màn hình. Luôn dùng nền sáng như giấy lanh. */
+:root{color-scheme:light;--bg:#F6F3EE;--ink:#4B5852;--u:calc(100cqw / 440)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#E7E0D4;color:var(--ink);font-family:"EB Garamond",Georgia,serif;overflow-x:clip}
+body.locked{overflow:hidden;height:100dvh}
+main{max-width:440px;margin:0 auto;background:var(--bg);box-shadow:0 0 60px rgba(70,60,40,.15);overflow:hidden;container-type:inline-size;display:flex;flex-direction:column;gap:calc(var(--u)*48);padding-bottom:calc(var(--u)*16)}
+img{display:block;width:100%;height:auto}
+[hidden]{display:none!important}
+p{margin:0}
+.art{position:relative}
+.ov{position:absolute;left:0;right:0;text-align:center}
+.t14{font-size:calc(var(--u)*14);line-height:1.3}
+.sb{font-weight:600}
+.cg{font-family:"Cormorant Garamond",Georgia,serif}
+.h42{font:italic 500 calc(var(--u)*42)/1 "Cormorant Garamond",Georgia,serif;text-align:center}
+.cap{width:calc(var(--u)*250);margin:0 auto;text-align:center}
+.rv{opacity:0;transform:translateY(20px);transition:opacity 1s ease,transform 1s ease}
+.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body class="locked">
+
+<!-- Bìa thiệp mở sang hai bên, bảng M&H đi theo cánh phải -->
+<style>
+#book{position:fixed;top:0;bottom:0;left:max(0px,calc(50% - 220px));right:max(0px,calc(50% - 220px));z-index:50;overflow:hidden;cursor:pointer}
+.stage{position:absolute;left:50%;top:50%;width:max(100%,calc(100dvh * 852 / 1846));aspect-ratio:852/1846;transform:translate(-50%,-50%);perspective:1800px}
+.leaf{position:absolute;top:0;height:100%;width:50%;transition:transform 3s cubic-bezier(.45,.05,.3,1),filter 3s}
+.leaf .clip{position:absolute;inset:0;overflow:hidden}
+.leaf .clip img{width:200%;height:100%;max-width:none}
+.leaf.l{left:0;transform-origin:left center}
+.leaf.r{right:0;transform-origin:right center;z-index:2}
+.leaf.r .clip img{margin-left:-100%}
+.badge{position:absolute;left:-47.18%;top:36.4%;width:97.65%;filter:drop-shadow(0 4px 6px rgba(40,50,30,.35))}
+#book.open .leaf.l{transform:rotateY(-105deg);filter:brightness(.8)}
+#book.open .leaf.r{transform:rotateY(105deg);filter:brightness(.8)}
+#book.gone{opacity:0;pointer-events:none;transition:opacity .6s}
+.tap{position:absolute;left:50%;bottom:10%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:2px;padding:14px 30px 12px;border-radius:999px;color:#24392E;font:italic 600 21px/1.2 "Cormorant Garamond",serif;white-space:nowrap;
+  background:linear-gradient(135deg,rgba(255,255,255,.45),rgba(255,255,255,.12) 45%,rgba(255,255,255,.28));
+  -webkit-backdrop-filter:blur(14px) saturate(170%);backdrop-filter:blur(14px) saturate(170%);
+  border:1px solid rgba(255,255,255,.55);
+  box-shadow:inset 0 1px 1px rgba(255,255,255,.85),inset 0 -6px 14px rgba(255,255,255,.18),0 8px 24px rgba(30,45,30,.25);
+  cursor:pointer;animation:breathe 2.6s ease-in-out infinite;transition:opacity .4s}
+.tap::before{content:"";position:absolute;inset:2px 10% auto;height:45%;border-radius:999px;background:linear-gradient(rgba(255,255,255,.55),rgba(255,255,255,0));pointer-events:none}
+.tap small{font:600 13px "EB Garamond",serif;font-style:normal;color:#2F4A3C;opacity:.9}
+#book:focus-visible .tap{outline:2px solid #fff;outline-offset:3px}
+#book.open .tap{animation:none;opacity:0}
+@keyframes breathe{50%{transform:translateX(-50%) scale(1.04)}}
+</style>
+<div id="book" role="button" tabindex="0" aria-label="Chạm để mở thiệp">
+  <div class="stage">
+    <div class="leaf l"><div class="clip"><img src="img/book.webp" alt=""></div></div>
+    <div class="leaf r"><div class="clip"><img src="img/book.webp" alt=""></div><img class="badge" src="img/badge.webp" alt="M&amp;H"></div>
+  </div>
+  <div class="tap">Chạm để mở thiệp<small data-p="Thiệp mời {ten}">Đức Minh &amp; Thanh Hằng</small></div>
+</div>
+
+
+<!-- Nút dừng/tiếp tục tự cuộn -->
+<style>
+#auto{position:fixed;z-index:40;right:max(14px,calc(50% - 220px + 14px));bottom:18px;width:46px;height:46px;border-radius:50%;border:1px solid rgba(255,255,255,.6);color:#24392E;display:none;place-items:center;cursor:pointer;
+  background:rgba(246,243,238,.55);-webkit-backdrop-filter:blur(12px) saturate(160%);backdrop-filter:blur(12px) saturate(160%);box-shadow:inset 0 1px 1px rgba(255,255,255,.8),0 4px 14px rgba(60,50,30,.18)}
+#auto.show{display:grid}
+#auto svg{width:20px;height:20px}
+#auto .pl,#auto.on .pa{display:block}#auto .pa,#auto.on .pl{display:none}
+#auto:focus-visible{outline:2px solid #B56F7D;outline-offset:2px}
+</style>
+<button id="auto" type="button" aria-label="Tự cuộn">
+  <svg class="pa" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>
+  <svg class="pl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v13M6 12l6 6 6-6"/></svg>
+</button>
+
+<main>
+
+<!-- 1. Rèm mở, hiện tên -->
+<style>
+#hero .cur{position:absolute;top:0;height:56.5%;width:50%;overflow:hidden;-webkit-mask-image:linear-gradient(#000 93%,transparent);mask-image:linear-gradient(#000 93%,transparent);transition:transform 3s cubic-bezier(.3,.15,.3,1),opacity 1.2s ease 1.8s}
+#hero .cur img{position:absolute;top:0;width:200%;max-width:none}
+#hero .cur.l{left:0;transform-origin:left top}
+#hero .cur.r{right:0;transform-origin:right top}
+#hero .cur.r img{left:-100%}
+#hero .val{position:absolute;top:0;left:0;width:100%;z-index:2;pointer-events:none}
+#hero.go .cur.l{transform:translateX(-25%) scaleX(.35);opacity:0}
+#hero.go .cur.r{transform:translateX(25%) scaleX(.35);opacity:0}
+#hero .ov{z-index:3;opacity:0;transition:opacity 1.5s ease 1.4s,transform 1.5s ease 1.4s;transform:translate(0,-50%) translateY(14px)}
+#hero.go .ov{opacity:1;transform:translate(0,-50%)}
+.hn{top:33.37%;font:500 calc(var(--u)*42)/1 "Cormorant Garamond",serif}
+.hd{top:43.7%;font:400 calc(var(--u)*24)/1.2 "Cormorant Garamond",serif;white-space:pre}
+</style>
+<section id="hero" class="art">
+  <img src="img/open.webp" alt="Rèm vải thêu mở ra trước một biệt thự kiểu Pháp">
+  <div class="cur l"><img src="img/closed.webp" alt=""></div>
+  <div class="cur r"><img src="img/closed.webp" alt=""></div>
+  <img class="val" src="img/valance.webp" alt="">
+  <div class="ov hn"><p>Đức Minh</p><p>&amp;</p><p>Thanh Hằng</p></div>
+  <p class="ov hd">27 - 03  - 2027</p>
+</section>
+
+<!-- 2. Lời mời, hai họ, địa điểm -->
+<style>
+.s-info{display:flex;flex-direction:column;align-items:center;gap:calc(var(--u)*48);text-align:center}
+.s-info .nm{font:italic 500 calc(var(--u)*42)/1 "Cormorant Garamond",serif}
+.s-info .when{white-space:nowrap;display:flex;flex-direction:column;gap:calc(var(--u)*3);width:calc(var(--u)*290)}
+.fam{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);width:100%}
+.map{color:var(--ink);text-decoration:underline;text-underline-offset:3px;display:inline-block;padding:6px 0}
+.venue{width:calc(var(--u)*364);display:flex;flex-direction:column;align-items:center;gap:calc(var(--u)*8)}
+</style>
+<section class="s-info">
+  <div class="t14 cap rv"><p class="sb" data-p="Trân trọng kính mời {ten}" data-p-banbe="Thân mời {ten}">Trân trọng kính mời Quý Khách</p><p data-p="tới dự Lễ Thành Hôn của {xung}">tới dự Lễ Thành Hôn cùng gia đình chúng tôi</p></div>
+  <div class="nm rv"><p>Đức Minh</p><p>&amp;</p><p>Thanh Hằng</p></div>
+  <div class="t14 rv" style="display:flex;flex-direction:column;align-items:center;gap:calc(var(--u)*18)">
+    <div class="cap"><p class="sb">KHÁCH SẠN DOLCE BY WYNDHAM</p><p>B7 Giảng Võ, Ba Đình, Hà Nội</p></div>
+    <div class="when"><p>Vào lúc <span class="sb">18h00 - Thứ 7 ngày 27 tháng 03 năm 2027</span></p><p>(Tức ngày <span class="sb">20 tháng 02 năm Đinh Mùi</span>)</p></div>
+  </div>
+  <div class="fam t14 rv">
+    <div><p>Nhà Trai</p><p class="sb">Nguyễn Đình Ngọc</p><p class="sb">Nguyễn Thị Hiền</p></div>
+    <div><p>Nhà Gái</p><p class="sb">Lương Thị Thanh Thủy</p><p class="sb">Trần Quốc Hưng</p></div>
+  </div>
+  <div class="venue rv">
+    <a class="map t14 sb" href="https://www.google.com/maps/search/?api=1&amp;query=Dolce+by+Wyndham+Hanoi+Golden+Lake" target="_blank" rel="noopener">Link địa chỉ trên Google Map</a>
+    <img src="img/venue.webp" alt="Tranh màu nước khách sạn Dolce by Wyndham bên hồ">
+  </div>
+  <img src="img/break.webp" alt="">
+</section>
+
+<!-- 3. Phong bì và mốc dùng bữa -->
+<style>
+.s-env{display:flex;flex-direction:column;align-items:center;gap:calc(var(--u)*32)}
+.s-env .env{width:calc(var(--u)*280)}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;width:100%;min-height:calc(var(--u)*125)}
+.row .ic{display:flex;justify-content:center;padding:0 calc(var(--u)*24)}
+.row .ic img{width:auto;height:calc(var(--u)*125);max-width:100%;object-fit:contain}
+.row .tx{padding:0 calc(var(--u)*24)}
+.row b{display:block;font:600 calc(var(--u)*32)/1.3 "EB Garamond",serif}
+.row span{display:block;font:400 calc(var(--u)*28)/1.3 "EB Garamond",serif}
+.rsvp{width:calc(var(--u)*360);display:grid;gap:calc(var(--u)*22);font-size:max(15px,calc(var(--u)*16))}
+.rsvp label,.rsvp legend{font-size:inherit}
+.rsvp fieldset{border:0;margin:0;padding:0;display:grid;gap:4px}
+.rsvp input[type=text],.rsvp select,.rsvp textarea{width:100%;font:16px "EB Garamond",serif;color:var(--ink);background:#FBF9F5;border:1px solid #D9CFC0;border-radius:8px;padding:11px 12px;margin-top:6px}
+.rsvp textarea{min-height:96px;resize:vertical}
+.rsvp [aria-invalid=true]{border-color:#B56F7D}
+.opt{display:flex;align-items:center;gap:10px;min-height:38px}
+.opt input{width:20px;height:20px;accent-color:#4B5852;margin:0}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.send{min-height:48px;border:0;border-radius:999px;background:#4B5852;color:#F6F3EE;font:600 17px "EB Garamond",serif;cursor:pointer}
+.send:disabled{opacity:.6}
+.rsvp :focus-visible,.done button:focus-visible{outline:2px solid #B56F7D;outline-offset:2px}
+.status{text-align:center;font-style:italic;min-height:1.4em}
+.done{display:none;width:calc(var(--u)*360);padding:18px;border:1px solid #D9CFC0;border-radius:12px;background:#FBF9F5}
+.done.show{display:block}
+.done p{margin:0 0 10px}
+.done pre{white-space:pre-wrap;font:15px/1.5 "EB Garamond",serif;margin:0 0 12px;padding:12px;background:var(--bg);border-radius:8px}
+.done button{min-height:44px;padding:0 20px;border:1px solid #B8924E;border-radius:999px;background:none;color:var(--ink);font:500 16px "EB Garamond",serif;cursor:pointer}
+.wishes{width:calc(var(--u)*360)}
+.wishes h3{margin:0 0 14px;text-align:center;font:italic 500 calc(var(--u)*32)/1 "Cormorant Garamond",serif}
+.wishes ul{list-style:none;margin:0;padding:0;display:grid;gap:10px;max-height:360px;overflow-y:auto}
+.wishes li{padding:12px 14px;background:#FBF9F5;border:1px solid #E6DED2;border-radius:10px;font-size:16px;line-height:1.45}
+.wishes li b{display:block;font-weight:600;margin-bottom:2px}
+</style>
+<section class="s-env">
+  <div class="t14 cap rv"><p data-p="{Goi} xác nhận giúp {xung} nhé">Nếu Quý khách không thể tham gia sự kiện</p><p class="sb" data-p="trước ngày 22/03/2027">Xin vui lòng phản hồi trước 22/03/2027</p></div>
+  <img class="env rv" src="img/envelope.webp" alt="Phong bì thêu có tem sáp">
+  <form id="f" class="rsvp rv" novalidate>
+    <label>Họ và tên *<input type="text" id="name" autocomplete="name" placeholder="Nhập họ và tên của bạn" maxlength="80" required></label>
+    <fieldset>
+      <legend data-p="{Goi} sẽ tham dự chứ? *">Bạn sẽ tham dự chứ? *</legend>
+      <label class="opt"><input type="radio" name="att" id="att-yes" value="Có" checked><span data-p="Có, {khach_xung} sẽ đến">Có, mình sẽ đến</span></label>
+      <label class="opt"><input type="radio" name="att" id="att-no" value="Không"><span data-p="Rất tiếc, {khach_xung} không đến được">Rất tiếc, mình không đến được</span></label>
+    </fieldset>
+    <label id="guests-wrap"><span data-p="Số người tham dự (kể cả {goi})">Số người tham dự (kể cả bạn)</span>
+      <select id="guests"><option>1</option><option>2</option><option>3</option><option>4</option></select>
+    </label>
+    <label>Lời chúc gửi cô dâu chú rể<textarea id="wish" maxlength="500" placeholder="Viết vài lời chúc…"></textarea></label>
+    <input type="text" id="website" name="website" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true">
+    <button class="send" type="submit" id="send">Gửi xác nhận</button>
+    <p class="status" id="status" aria-live="polite"></p>
+  </form>
+  <div class="done" id="done" aria-live="polite">
+    <p>Cảm ơn bạn! Bạn sao chép tin nhắn dưới đây và gửi cho Minh hoặc Hằng qua Zalo hay Messenger nhé:</p>
+    <pre id="msg"></pre>
+    <button type="button" id="copy">Sao chép tin nhắn</button>
+  </div>
+  <div class="wishes" id="wishes" hidden>
+    <h3>Lời chúc</h3>
+    <ul id="wish-list"></ul>
+  </div>
+  
+</section>
+
+<!-- 4. Đếm ngược -->
+<style>
+.s-cd .num{position:absolute;top:49.95%;transform:translate(-50%,-50%);font:400 calc(var(--u)*48)/1 "EB Garamond",serif}
+</style>
+<section class="art s-cd">
+  <img src="img/countdown.webp" alt="Đồng hồ đếm ngược đến ngày cưới">
+  <span class="num" id="cd-d" style="left:12.16%"></span>
+  <span class="num" id="cd-h" style="left:49.43%"></span>
+  <span class="num" id="cd-m" style="left:87.61%"></span>
+</section>
+
+<!-- 5. Khoảnh khắc (album ảnh) -->
+<style>
+.s-gal{height:calc(var(--u)*677)}
+.s-gal .card{position:absolute;left:calc(var(--u)*53);top:calc(var(--u)*59);width:calc(var(--u)*334);height:calc(var(--u)*570);background:#F5F1E6}
+.s-gal .frame{position:absolute;left:calc(var(--u)*10.5);top:calc(var(--u)*32);width:calc(var(--u)*419);height:auto;pointer-events:none;z-index:1}
+.s-gal h3{position:absolute;left:0;right:0;top:calc(var(--u)*136);transform:translateY(-50%);margin:0;text-align:center;font:600 calc(var(--u)*18)/1 "Cormorant Garamond",serif;z-index:2}
+.slides{position:absolute;left:calc(var(--u)*77);top:calc(var(--u)*154);width:calc(var(--u)*285);height:calc(var(--u)*380);display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;z-index:1}
+.slides::-webkit-scrollbar{display:none}
+.slides img{flex:0 0 100%;height:100%;object-fit:cover;scroll-snap-align:center}
+.arrows{position:absolute;left:50%;top:calc(var(--u)*553);transform:translateX(-50%);display:flex;gap:calc(var(--u)*43);z-index:2}
+.arrows button{width:calc(var(--u)*31);height:calc(var(--u)*31);min-width:36px;min-height:36px;padding:0;border:0;background:none;color:var(--ink);cursor:pointer;display:grid;place-items:center}
+.arrows svg{width:100%;height:100%}
+.arrows button:focus-visible{outline:2px solid #B56F7D;border-radius:50%}
+</style>
+<section class="art s-gal">
+  <div class="card"></div>
+  <div class="slides" id="slides" tabindex="0" aria-label="Album ảnh cưới"></div>
+  <img class="frame" src="img/gallery-frame.webp" alt="">
+  <h3>Khoảnh khắc</h3>
+  <div class="arrows">
+    <button type="button" id="prev" aria-label="Ảnh trước"><svg viewBox="0 0 31 31" fill="none" stroke="currentColor" stroke-width="1.2"><circle cx="15.5" cy="15.5" r="14.5"/><path d="M17.5 10.5l-5 5 5 5"/></svg></button>
+    <button type="button" id="next" aria-label="Ảnh sau"><svg viewBox="0 0 31 31" fill="none" stroke="currentColor" stroke-width="1.2"><circle cx="15.5" cy="15.5" r="14.5"/><path d="M13.5 10.5l5 5-5 5"/></svg></button>
+  </div>
+</section>
+
+<!-- 6. Dresscode -->
+<style>
+.s-dc{display:flex;flex-direction:column;align-items:center;gap:calc(var(--u)*68)}
+.s-dc .txt{width:calc(var(--u)*294);display:flex;flex-direction:column;align-items:center;gap:calc(var(--u)*18);text-align:center}
+.dots{display:flex;gap:calc(var(--u)*12)}
+.dots span{width:calc(var(--u)*24);height:calc(var(--u)*24);border-radius:50%}
+.s-dc .pic{width:calc(var(--u)*442);max-width:none}
+</style>
+<section class="s-dc">
+  <h2 class="h42 rv" style="margin:0">Dresscode</h2>
+  <div class="txt rv">
+    <p class="t14" data-p="Lịch sự và trang nhã, {xung} rất vui nếu {goi} chọn những màu sắc dưới đây">Lịch sự và trang nhã, chúng mình rất vui nếu bạn chọn những màu sắc dưới đây</p>
+    <div class="dots" aria-label="Màu gợi ý: xám đậm, kem, hồng đất, vàng nhạt"><span style="background:#464646"></span><span style="background:#ECE2D8"></span><span style="background:#CF8E8D"></span><span style="background:#F3CD80"></span></div>
+  </div>
+  <img class="pic rv" src="img/dresscode.webp" alt="Khách mời mặc vest và đầm dạ hội nâng ly chúc mừng">
+</section>
+
+<!-- 7. Cổng hoa -->
+<style>
+.s-gate{display:flex;flex-direction:column;align-items:center;gap:calc(var(--u)*24)}
+.s-gate .art{width:100%}
+.s-gate .story{position:absolute;left:50%;top:54.5%;transform:translate(-50%,-50%);width:calc(var(--u)*218);text-align:center;font:400 calc(var(--u)*16)/1.33 "Cormorant Garamond",serif}
+</style>
+<section class="s-gate">
+  <img src="img/break.webp" alt="">
+  <div class="art">
+    <img src="img/gate.webp" alt="Cổng hoa thêu hồng và tử đằng">
+    <p class="story rv" data-p="Từ những ngày đầu quen biết đến hôm nay, {xung} đã cùng nhau đi qua thật nhiều kỷ niệm. Giờ đây, {xung} muốn bắt đầu một chương mới và mong có {goi} cùng chứng kiến.">Từ những ngày đầu quen biết đến hôm nay, chúng mình đã cùng nhau đi qua thật nhiều kỷ niệm. Giờ đây, chúng mình muốn bắt đầu một chương mới và mong có bạn cùng chứng kiến.</p>
+  </div>
+  
+</section>
+
+<!-- 8. Lịch trình -->
+<style>
+.s-tl{position:relative;display:flex;flex-direction:column;align-items:center;gap:calc(var(--u)*68)}
+.s-tl .line{position:absolute;left:45%;top:calc(var(--u)*133);height:calc(var(--u)*673);border-left:2px dashed var(--ink);opacity:.85}
+</style>
+<section class="s-tl">
+  <h2 class="h42 rv" style="margin:0">Lịch trình</h2>
+  <span class="line" aria-hidden="true"></span>
+  <div class="row rv" data-vows hidden><div class="ic"><img src="img/i-chapel.webp" alt=""></div><div class="tx"><b>16h00</b><span>Lễ Vows</span></div></div>
+  <div class="row rv"><div class="ic"><img src="img/i-disco.webp" alt=""></div><div class="tx"><b>18h00</b><span>Đón tiếp<br>khách quý</span></div></div>
+  <div class="row rv"><div class="ic"><img src="img/i-rings.webp" alt=""></div><div class="tx"><b>19h00</b><span>Lễ Thành Hôn</span></div></div>
+  <div class="row rv"><div class="ic"><img src="img/i-toast.webp" alt=""></div><div class="tx"><b>18h00</b><span>Dùng bữa<br>thân mật</span></div></div>
+  
+</section>
+
+<!-- 9. Lễ Vows -->
+<style>
+.s-vow{display:flex;flex-direction:column;align-items:center;gap:calc(var(--u)*24)}
+.s-vow .art{width:100%}
+.s-vow h2{position:absolute;left:0;right:0;top:15.96%;margin:0}
+.s-vow .msg{position:absolute;left:50%;top:52.07%;transform:translate(-50%,-50%);width:calc(var(--u)*273);text-align:center;font:400 calc(var(--u)*16)/1.12 "Cormorant Garamond",serif}
+.s-vow .msg p+p{margin-top:1.12em}
+.s-vow .msg b{font-weight:700}
+</style>
+<section class="s-vow" data-vows hidden>
+  <img src="img/break.webp" alt="">
+  <div class="art">
+    <img src="img/frame.webp" alt="Khung thêu viền vàng có nơ lụa">
+    <h2 class="h42 rv">Lễ Vows</h2>
+    <div class="msg rv">
+      <p data-p="Cuối cùng thì ngày này cũng tới! {Xung} chuẩn bị tổ chức một buổi lễ Vows nhỏ xinh và ấm cúng để chính thức trao nhau lời hứa gắn bó trọn đời.">Cuối cùng thì ngày này cũng tới! Chúng mình chuẩn bị tổ chức một buổi lễ Vows nhỏ xinh và ấm cúng để chính thức trao nhau lời hứa gắn bó trọn đời.</p>
+      <p data-p="Vì {goi} là một phần rất quan trọng trong hành trình của {xung}, nên {xung} rất mong {goi} sẽ có mặt để làm chứng, khóc cười cùng {xung} trong khoảnh khắc đáng nhớ này nha!">Vì cậu là một phần rất quan trọng trong hành trình của tụi mình, nên tụi mình rất mong cậu sẽ có mặt để làm chứng, khóc cười cùng tụi mình trong khoảnh khắc đáng nhớ này nha!</p>
+      <p>Khi nào: <b>16h00, ngày 27/03/2027</b></p>
+      <p>Tại: <b>Tầng 41 Dolce by Wyndham</b></p>
+      <p data-p="Nhớ giữ lịch và nhắn lại cho {xung} biết nếu {goi} tham gia được nhé. Hẹn gặp {goi}!">Nhớ giữ lịch và nhắn lại cho tụi mình biết nếu cậu tham gia được nhé. Hẹn gặp cậu!</p>
+    </div>
+  </div>
+</section>
+
+<!-- 10. Lời cảm ơn -->
+<style>
+.s-end{display:flex;flex-direction:column;align-items:center;gap:calc(var(--u)*48);padding:calc(var(--u)*64) 0 calc(var(--u)*96)}
+.s-end h2{margin:0;line-height:1.14;white-space:nowrap}
+.s-end .ty{font:700 calc(var(--u)*28)/1 "Cormorant Garamond",serif}
+.s-end [data-guest]{margin-top:calc(var(--u)*-32);font-size:max(15px,calc(var(--u)*16));font-style:italic}
+.s-end img{width:calc(var(--u)*364)}
+</style>
+<section class="s-end">
+  <h2 class="h42 rv">Gia đình cùng các con<br>Đức Minh &amp; Thanh Hằng</h2>
+  <p class="ty rv">xin chân thành cảm ơn</p>
+  <p class="t14 rv" data-guest hidden data-p="vì {goi} đã dành thời gian cho {xung}"></p>
+  <img class="rv" src="img/venue.webp" alt="">
+</section>
+
+</main>
+
+<script>
+{
+  // Ảnh trong album "Khoảnh khắc": thêm tên file vào đây là có thêm ảnh
+  const PHOTOS = ['img/photo1.webp'];
+  // Giờ dùng cho đồng hồ đếm ngược (giờ Hà Nội)
+  const WEDDING = '2027-03-27T18:00:00+07:00';
+
+
+  /* ---------- Tự cuộn sau khi mở thiệp: dừng khi khách chạm/cuộn, bấm nút để tiếp tục ---------- */
+  const auto = document.getElementById('auto');
+  const SPEED = 38; // px mỗi giây
+  let raf = 0, last = 0, y = 0;
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const step = t => {
+    const dt = last ? Math.min(0.05, (t - last) / 1000) : 0; last = t;
+    y += SPEED * dt; scrollTo(0, y);
+    if (y >= document.documentElement.scrollHeight - innerHeight - 1) { stopAuto(); return; }
+    raf = requestAnimationFrame(step);
+  };
+  const startAuto = () => {
+    if (reduce || raf) return;
+    y = scrollY; last = 0; auto.classList.add('on'); auto.setAttribute('aria-label', 'Dừng tự cuộn');
+    raf = requestAnimationFrame(step);
+  };
+  const stopAuto = () => {
+    cancelAnimationFrame(raf); raf = 0; auto.classList.remove('on'); auto.setAttribute('aria-label', 'Tự cuộn');
+  };
+  auto.addEventListener('click', e => { e.stopPropagation(); raf ? stopAuto() : startAuto(); });
+  for (const ev of ['wheel', 'touchstart', 'keydown']) addEventListener(ev, () => { if (raf) stopAuto(); }, { passive: true });
+  addEventListener('pointerdown', e => { if (raf && !auto.contains(e.target)) stopAuto(); });
+
+  /* ---------- Mở bìa rồi kéo rèm ---------- */
+  const book = document.getElementById('book');
+  const hero = document.getElementById('hero');
+  let opened = false;
+  const openBook = () => {
+    if (opened) return; opened = true;
+    book.classList.add('open');
+    setTimeout(() => { hero.classList.add('go'); }, 1600);
+    setTimeout(() => { book.classList.add('gone'); document.body.classList.remove('locked'); }, 2400);
+    setTimeout(() => { book.remove(); }, 3100);
+    setTimeout(() => { auto.classList.add('show'); startAuto(); }, 4600);
+  };
+  book.addEventListener('click', openBook);
+  book.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openBook(); } });
+  if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+  scrollTo(0, 0);
+
+  /* ---------- Hiện dần khi cuộn tới ---------- */
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .15 });
+  document.querySelectorAll('.rv').forEach(el => io.observe(el));
+
+  /* ---------- Đếm ngược ---------- */
+  const target = new Date(WEDDING).getTime();
+  const pad = n => String(n).padStart(2, '0');
+  const cd = () => {
+    const m = Math.floor(Math.max(0, target - Date.now()) / 60000);
+    document.getElementById('cd-d').textContent = Math.floor(m / 1440);
+    document.getElementById('cd-h').textContent = pad(Math.floor(m / 60) % 24);
+    document.getElementById('cd-m').textContent = pad(m % 60);
+  };
+  cd(); setInterval(cd, 15000);
+
+  /* ---------- Xác nhận tham dự & lời chúc ----------
+     Dán URL Web App của Google Apps Script vào SHEET_URL. Khi để trống, hoặc khi trang chạy ở nơi chặn kết nối
+     ra ngoài (như bản xem trên Claude), form chuyển sang tạo tin nhắn để khách tự gửi. */
+  const SHEET_URL = 'https://script.google.com/macros/s/AKfycbxisX6T62TBaR4HFdB90PDcSaOF01FOnbv5-banyCrMDTCVlqKzI5ZscVJy38lPcpVgig/exec';
+  const f = document.getElementById('f'), done = document.getElementById('done'), msg = document.getElementById('msg');
+  const status = document.getElementById('status'), send = document.getElementById('send');
+  const guestsWrap = document.getElementById('guests-wrap');
+  f.addEventListener('change', () => { guestsWrap.hidden = document.getElementById('att-no').checked; });
+  /* ---------- Cá nhân hoá theo khách (?k=mã trên link) ---------- */
+  const code = (new URLSearchParams(location.search).get('k') || location.hash.slice(1) || '').trim();
+  let guest = null;
+  const GROUP = { 'Bạn bè': 'banbe', 'Họ hàng': 'hohang', 'Đồng nghiệp': 'dongnghiep' };
+  const cap = t => t ? t[0].toUpperCase() + t.slice(1) : t;
+  const fill = (tpl, v) => tpl.replace(/\{(\w+)\}/g, (m, k) => { const val = v[k.toLowerCase()]; return val == null ? m : (k[0] === k[0].toUpperCase() ? cap(val) : val); });
+  const applyGuest = g => {
+    const v = { ten: g.ten, goi: g.goi, xung: g.xung, khach_xung: g.nhom === 'Bạn bè' ? 'mình' : g.goi };
+    const grp = GROUP[g.nhom];
+    document.querySelectorAll('[data-p]').forEach(el => { el.textContent = fill((grp && el.dataset['p' + grp[0].toUpperCase() + grp.slice(1)]) || el.dataset.p, v); });
+    document.querySelectorAll('[data-guest]').forEach(el => { el.hidden = false; });
+    document.querySelectorAll('[data-vows]').forEach(el => { el.hidden = !g.vows; });
+    const n = document.getElementById('name'); if (!n.value) n.value = g.ten;
+  };
+  const loadGuest = async () => {
+    if (!SHEET_URL || !code) return;
+    try {
+      const r = await fetch(SHEET_URL + '?a=guest&k=' + encodeURIComponent(code));
+      const j = await r.json();
+      if (j.ok && j.guest && j.guest.ten && j.guest.goi && j.guest.xung) { guest = j.guest; applyGuest(guest); }
+    } catch (e) {}
+  };
+  const readForm = () => ({
+    k: guest ? code : '',
+    name: document.getElementById('name').value.trim(),
+    attend: f.querySelector('input[name=att]:checked').value,
+    guests: document.getElementById('att-no').checked ? '0' : document.getElementById('guests').value,
+    wish: document.getElementById('wish').value.trim(),
+    website: document.getElementById('website').value
+  });
+  const fallback = d => {
+    let text = 'Xác nhận dự đám cưới Đức Minh & Thanh Hằng (27/03/2027)\nTên: ' + d.name + '\nTham dự: ' + d.attend;
+    if (d.guests !== '0') text += '\nSố người: ' + d.guests;
+    if (d.wish) text += '\nLời chúc: ' + d.wish;
+    msg.textContent = text; done.classList.add('show'); status.textContent = '';
+    done.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  };
+  const list = document.getElementById('wish-list'), box = document.getElementById('wishes');
+  const showWishes = arr => {
+    list.replaceChildren(...arr.map(w => { const li = document.createElement('li'), b = document.createElement('b'); b.textContent = w.name; li.append(b, document.createTextNode(w.wish)); return li; }));
+    box.hidden = !arr.length;
+  };
+  const loadWishes = async () => {
+    if (!SHEET_URL) return;
+    try { const r = await fetch(SHEET_URL); const j = await r.json(); if (j.ok && Array.isArray(j.wishes)) showWishes(j.wishes); } catch (e) {}
+  };
+  f.addEventListener('submit', async e => {
+    e.preventDefault();
+    const name = document.getElementById('name'), d = readForm();
+    if (!d.name) { name.setAttribute('aria-invalid', 'true'); name.focus(); return; }
+    name.removeAttribute('aria-invalid');
+    if (!SHEET_URL) { fallback(d); return; }
+    send.disabled = true; status.textContent = 'Đang gửi…';
+    try {
+      const r = await fetch(SHEET_URL, { method: 'POST', body: JSON.stringify(d) });
+      const j = await r.json();
+      if (!j.ok) throw new Error('rejected');
+      status.textContent = guest ? fill('Cảm ơn {ten}! {Xung} đã nhận được phản hồi của {goi}.', { ten: guest.ten, goi: guest.goi, xung: guest.xung }) : 'Cảm ơn ' + d.name + '! Chúng mình đã nhận được phản hồi của bạn.';
+      f.reset(); guestsWrap.hidden = false; if (guest) document.getElementById('name').value = guest.ten; loadWishes();
+    } catch (err) { fallback(d); }
+    finally { send.disabled = false; }
+  });
+  document.getElementById('copy').addEventListener('click', async e => {
+    const b = e.currentTarget;
+    try { await navigator.clipboard.writeText(msg.textContent); b.textContent = 'Đã sao chép ✓'; }
+    catch { const sel = getSelection(), r = document.createRange(); r.selectNodeContents(msg); sel.removeAllRanges(); sel.addRange(r); b.textContent = 'Đã bôi đen, bạn bấm Sao chép nhé'; }
+  });
+  loadGuest();
+  loadWishes();
+
+  /* ---------- Album ảnh ---------- */
+  const slides = document.getElementById('slides');
+  slides.innerHTML = PHOTOS.map((s, i) => '<img src="' + s + '" alt="Ảnh cưới ' + (i + 1) + '" loading="lazy">').join('');
+  const go = d => {
+    const w = slides.clientWidth, n = PHOTOS.length;
+    const i = (Math.round(slides.scrollLeft / w) + d + n) % n;
+    slides.scrollTo({ left: i * w, behavior: 'smooth' });
+  };
+  document.getElementById('prev').addEventListener('click', () => go(-1));
+  document.getElementById('next').addEventListener('click', () => go(1));
+  slides.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') go(-1); if (e.key === 'ArrowRight') go(1); });
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
