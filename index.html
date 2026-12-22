@@ -191,7 +191,7 @@ p{margin:0}
     <button type="button" id="copy">Sao chép tin nhắn</button>
   </div>
   <div class="wishes" id="wishes" hidden>
-    <h3>Lời chúc</h3>
+    <h3 data-p="Lời chúc của {goi}">Lời chúc của bạn</h3>
     <ul id="wish-list"></ul>
   </div>
   
@@ -434,8 +434,8 @@ p{margin:0}
     box.hidden = !arr.length;
   };
   const loadWishes = async () => {
-    if (!SHEET_URL) return;
-    try { const r = await fetch(SHEET_URL); const j = await r.json(); if (j.ok && Array.isArray(j.wishes)) showWishes(j.wishes); } catch (e) {}
+    if (!SHEET_URL || !code) return;
+    try { const r = await fetch(SHEET_URL + '?a=wishes&k=' + encodeURIComponent(code)); const j = await r.json(); if (j.ok && Array.isArray(j.wishes)) showWishes(j.wishes); } catch (e) {}
   };
   f.addEventListener('submit', async e => {
     e.preventDefault();
@@ -449,7 +449,7 @@ p{margin:0}
       const j = await r.json();
       if (!j.ok) throw new Error('rejected');
       status.textContent = guest ? fill('Cảm ơn {ten}! {Xung} đã nhận được phản hồi của {goi}.', { ten: guest.ten, goi: guest.goi, xung: guest.xung }) : 'Cảm ơn ' + d.name + '! Chúng mình đã nhận được phản hồi của bạn.';
-      f.reset(); guestsWrap.hidden = false; if (guest) document.getElementById('name').value = guest.ten; loadWishes();
+      f.reset(); guestsWrap.hidden = false; if (guest) { document.getElementById('name').value = guest.ten; loadWishes(); } else if (d.wish) showWishes([{ name: d.name, wish: d.wish }]);
     } catch (err) { fallback(d); }
     finally { send.disabled = false; }
   });
