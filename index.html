@@ -45,8 +45,9 @@ p{margin:0}
 .leaf.r{right:0;transform-origin:right center;z-index:2}
 .leaf.r .clip img{margin-left:-100%}
 .badge{position:absolute;left:-47.18%;top:36.4%;width:97.65%;filter:drop-shadow(0 4px 6px rgba(40,50,30,.35))}
-#book{transition:background-color .4s}
-#book.open{background-color:transparent}
+/* Safari trên iPhone vẽ trang cả dưới thanh công cụ: tô thêm màu bìa ra ngoài mép trên/dưới để không lộ nội dung phía sau */
+#book{box-shadow:0 45vh 0 0 #989C80,0 -45vh 0 0 #989C80;transition:background-color .4s,box-shadow .4s}
+#book.open{background-color:transparent;box-shadow:0 45vh 0 0 transparent,0 -45vh 0 0 transparent}
 #book.open .leaf.l{transform:rotateY(-105deg);filter:brightness(.8)}
 #book.open .leaf.r{transform:rotateY(105deg);filter:brightness(.8)}
 #book.gone{opacity:0;pointer-events:none;transition:opacity .6s}
